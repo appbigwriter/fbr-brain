@@ -5,14 +5,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 
+# Copia todo o código incluindo o .env gerado pelo Easypanel com as variáveis do Vite
 COPY . .
 
-# Variáveis do Vite precisam existir no momento do build.
-ARG VITE_SUPABASE_URL
-ARG VITE_SUPABASE_ANON_KEY
-ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
-ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
-
+# O Vite lê automaticamente o arquivo .env durante o build
 RUN npm run build
 
 # ---------- runtime ----------
